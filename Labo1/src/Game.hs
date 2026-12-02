@@ -21,6 +21,14 @@ import Types (Mark (..))
 -- Les vérifications se font dans l'ordre : longueur, lettres, présence dans la liste.
 -- La première qui échoue donne le message d'erreur.
 
+-- [Code quality] [-0.1]
+-- The same checks are written several times: "only letters
+-- a-z" is `all (`elem` ['a' .. 'z'])` here, in `WordList.checkWord` and (for
+-- capitals) in `Code.decodeCode`; removing the Windows `\r` is `filter (/=
+-- '\r')` in `Main.loadDictionary` and again as `WordList.cleanLine`; and
+-- `Main.loadDictionary` repeats the file-reading of `WordList.loadWords`. One
+-- exported `isWord`/`cleanLine` in WordList would be the single place.
+--
 -- ValidateGuess : prend la longueur du mot, la liste de mots et l'essai, et retourne soit un message d'erreur (Left) soit l'essai validé (Right)
 validateGuess :: Int -> [String] -> String -> Either String String
 validateGuess n ws raw -- n est la longueur du mot, ws est la liste de mots, raw est l'essai tapé par le joueur
@@ -48,7 +56,7 @@ validateGuess n ws raw -- n est la longueur du mot, ws est la liste de mots, raw
 -- EvaluateGuess : prend la réponse et l'essai, et retourne une liste de marques (Green, Yellow, Gray) pour chaque lettre de l'essai.
 evaluateGuess :: String -> String -> [Mark] -- Permet de comparer l'essai à la réponse et de donner une couleur par lettre
 evaluateGuess answer guess = marks (zip guess answer) leftovers -- zip permet de créer une liste de paires (lettre de l'essai, lettre de la réponse) pour chaque position
-  where 
+  where
     leftovers = [a | (g, a) <- zip guess answer, g /= a]  -- leftovers contient les lettres de la réponse qui ne sont pas bien placées, c'est-à-dire celles qui peuvent encore donner un jaune
 
     marks [] _ = [] -- Si la liste est vide, on retourne une liste vide
@@ -109,7 +117,7 @@ playGame maxTries ws answer = loop 1 []
                     putStrLn ("Essai invalide : " ++ err)
                     putStrLn ""
                     loop k history -- même k : l'essai n'est pas compté
-                
+
                 Right guess -> do -- Si l'essai est valide, on évalue l'essai et on affiche les marques correspondantes
                     let ms = evaluateGuess answer guess -- On évalue l'essai et on obtient la liste des marques correspondantes
                     putStrLn (showMarks guess ms) -- On affiche les marques correspondantes à l'essai

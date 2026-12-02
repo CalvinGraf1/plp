@@ -38,6 +38,14 @@
     rareCount ws w = length[c | c <- (nub w), letterCount ws c * 100 < total]
                         where total = length[x | v <- ws, x <- v]
 
+    -- [Code quality] [-0.1]
+    -- The numbers of the difficulty model are written inline
+    -- without names: 4, 40, 20, 20 and 40 in `difficultyScore`, 25 and 50 in
+    -- `classify`, the 1% threshold (`* 100 < total`) in `rareCount`, and the
+    -- 3 and 7 of the scrambling in Code.hs (`shiftAt`). They are explained in
+    -- comments and the README, but tuning the model means finding each
+    -- literal. Named constants (`pointsPerNeighbor`, `maxNeighborPoints`,
+    -- `easyLimit`, `mediumLimit`...) would say what each one is.
     -- Calculate the difficulty score of a word
     -- Neighbor : 4 points foreach neighbor (max 40)
     -- Repeated letters : 20 points

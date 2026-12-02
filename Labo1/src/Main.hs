@@ -1,3 +1,11 @@
+-- [Correctness and testing] [-0.2]
+-- The pure core is tested in tests/Spec.hs (38 checks), but
+-- nothing automated covers this module or the IO around the rules:
+-- `choosePuzzle`, `loadDictionary`, `Game.playGame` (the prompt loop),
+-- `WordList.loadWords`, the exit codes of `failWith`. Pure functions are also
+-- left out: `Game.showMarks`, `Game.markSquare` and `Difficulty.rateWord`
+-- (the output of the `rate` command, whose text differs from the README).
+
 module Main (main) where
 
 import Control.Monad (when)

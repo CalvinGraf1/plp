@@ -20,6 +20,15 @@ encodeCode :: Int -> Int -> String -> String
 encodeCode len maxTries answer =
     intercalate "-" [codeVersion, show len, show maxTries, scramble answer]
 
+-- [Types and data modelling] [-0.2]
+-- The puzzle is an anonymous triple `(Int, Int, String)` (word
+-- length, maximum tries, answer): it is the result type of `decodeCode`, of
+-- `Main.choosePuzzle`, and it is rebuilt positionally in `Main.run`
+-- (`Right (len, maxTries, answer)`). Two `Int`s side by side can be swapped
+-- without the compiler noticing (the same two numbers are the arguments of
+-- `encodeCode len maxTries answer`). A record `Puzzle { puzzleLength,
+-- puzzleTries, puzzleAnswer }` in Types, like `Settings`, would name them.
+--
 -- Lit un code et retrouve (longueur, essaisMax, reponse).
 -- Les vérifications se font dans l'ordre ; la première qui échoue donne l'erreur.
 decodeCode :: String -> Either String (Int, Int, String)

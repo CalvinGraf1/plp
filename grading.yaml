@@ -1,0 +1,15 @@
+team:
+  - Graf Calvin
+  - Lopez Esteban
+
+scores:
+  functional_design: 1.0
+  types_and_data_modelling: 0.8
+  use_of_haskell_concepts: 1.0
+  code_quality: 0.8
+  correctness_and_testing: 0.8
+
+penalty: -0.2 # late proposal
+
+total: 4.2
+grade: 5.2
